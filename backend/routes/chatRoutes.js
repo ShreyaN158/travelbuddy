@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const Chat = require("../models/chat");
+const Chat = require("../models/Chat");
 
 // Save a message
 router.post("/send", async (req, res) => {

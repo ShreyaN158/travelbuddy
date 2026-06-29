@@ -69,3 +69,26 @@ exports.login = async (req, res) => {
     });
   }
 };
+exports.updateProfile = async (req, res) => {
+  try {
+    // Fixed: Added bio to the incoming data request
+    const { userId, name, email, bio } = req.body;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      userId,
+      // Fixed: Added bio to the database update block
+      { $set: { name, email, bio } },
+      { new: true } // Returns the newly modified user data back to React
+    );
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      user: updatedUser,
+    });
+  } catch (err) {
+    res.status(500).json({
+      message: err.message,
+    });
+  }
+};
+
